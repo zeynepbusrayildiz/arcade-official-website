@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Scene Management</title>
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+	<div class = "navbar"> 
+		<img src="img/img.gif" class="logo-gif right">
+
+  <div class="logo">
+    <h1>arcade</h1>
+  </div>
+
+  <img src="img/img.gif" class="logo-gif left">
+	</div>
+	<div class="container">
+			<div class="sol">
+			<a href="index.html">
+				<button class="menuBtn">Home</button>
+			</a>
+
+			<a href="about.html" target="_blank">
+				<button class="menuBtn">About Us</button>
+			</a>
+			</div>
+			
+			<div class="sag">
+				<div class="gltext">
+				<p style="font-size: 20px; color: #343F3F;">
+						<b>SCENE MANAGEMENT</b>
+					</p>
+					
+					<p style= "font-size:14px; color:#485252"> 
+						“The Scene System.” divide the game up into scenes, where a scene is (usually) defined by a change in the background image. This means that the main menu screen is a scene, the map screen is a scene, the normal gameplay is a scene, etc. Why divide them up this way? Because in our current platform, background images take a noticeable amount of time to load (at least enough to cause the cursor to flinch). The idea is that if you only load a new background between scenes when the entire screen is black, the user won’t notice any delay from loading. <br><br>
+
+This means that each scene should have a natural way to transition in and transition out, and the unloading/loading takes place after the transition out of one scene and before the transition in of the next. In Primate Panic, you see the end of a scene when the screen fades to black. This is when the next scene is being loaded, but on most computers it is fast enough that you don’t notice any load time.<br><br>
+
+There is also a class that manages the scenes, and tells the current scene to update its game logic and redraw everything each frame.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>How Does It Work In Code?</b>
+					</p>
+					<p style= "font-size:14px; color:#485252"> 
+						In Java or Slag, you have a SceneManager class (which is a singleton for ease of use). This class contains a static reference to the only instance of Scene Manager, and a reference to the currently running scene. It needs this scene reference to update and redraw the current scene, as well as change it. Here is a quick Java example of the idea: <br><br>
+
+
+class SceneManager<br>
+{<br>
+  private static SceneManager instance;<br>
+  Scene currScene;<br>
+<br>
+  public static SceneManager getInstance()<br>
+  {<br>
+    if (instance == null) instance = SceneManager()<br>
+    return instance<br>
+  }<br>
+<br>
+  public void update() {currScene.update()}<br>
+   public void redraw() {currScene.redraw()}<br>
+<br>
+  // A simplified way of loading and unloading scenes<br>
+  // Notice that the method is static so that anyone can call it.<br>
+  public static void changeScene(Scene newScene)<br>
+  {<br>
+    if (instance.currScene != null) instance.currScene.unload()<br>
+    instance.newScene.load()<br>
+    instance.currScene = newScene<br>
+  }<br>
+}<br>
+<br>
+The Scene class is abstract and has four abstract methods that each scene must implement. Overriding these abstract methods is what keeps your scene code clean and avoids those nasty switches. Scenes can of course have plenty of other methods that you override as well, but these are the essentials.<br><br>
+
+
+abstract class Scene<br>
+{<br>
+  abstract void update(); // update logic for this scene<br>
+  abstract void redraw(); // redraw everything on screen<br>
+  abstract void load(); // load all of the data and graphics that this scene needs to function.<br>
+  abstract void unload(); // unload everything that the garbage collector won’t unload, itself, including graphics<br>
+}<br>
+<br>
+Internally, our Scene implementations also have a transitionIn() and a transitionOut() procedure. This is where the screen fades happen in Primate Panic.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Automating Scene transitions</b>
+					</p>
+					<p style= "font-size:14px; color:#485252"> 
+						In the CoherenceBridge inspector you will find all the options related to handling Scene transitions. First thing to know is that Client Connections must be enabled for this feature to work.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>These are the options related to Scene transitions:</b>
+					</p>
+					<p style= "font-size:14px; color:#485252"> 
+						<b>Main Bridge:</b> This CoherenceBridge instance will be saved as DontDestroyOnLoad and its connection to the Replication Server will be kept alive between Scene changes. All other CoherenceBridge components that are instantiated from this point forward will update the target Scene of the Main Bridge, and destroy themselves afterwards.<br>
+<br>
+<b>Use Build Index as Scene Id:</b> Every Scene needs a unique identifier over the network. This option will automate the creation of this ID by using the Scene Build Index (from the Build Settings window).<br><br>
+
+<b>Scene Identifier:</b> If the previous option is unchecked, then you will be able to manually set a Scene Identifier of your own (restricted to unsigned integers). 
+					</p>
+					
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>References:</b>
+					</p>
+					<p style= "font-size:12px; color:#485252"> 
+						https://rivermanmedia.com/object-oriented-game-programming-the-scene-system/<br>
+https://docs.coherence.io/manual/scenes
+
+					</p>
+				</div>
+			</div>
+			
+    </div>
+	<script src="script.js"></script>
+</body>
+
+</html>

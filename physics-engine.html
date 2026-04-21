@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Physics Engine</title>
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+	<div class = "navbar"> 
+		<img src="img/img.gif" class="logo-gif right">
+
+  <div class="logo">
+    <h1>arcade</h1>
+  </div>
+
+  <img src="img/img.gif" class="logo-gif left">
+	</div>
+	<div class="container">
+			<div class="sol">
+			<a href="index.html">
+				<button class="menuBtn">Home</button>
+			</a>
+
+			<a href="about.html" target="_blank">
+				<button class="menuBtn">About Us</button>
+			</a>
+			</div>
+			
+			<div class="sag">
+				<div class="gltext">
+				<p style="font-size: 20px; color: #343F3F;">
+						<b>PHYSICS ENGINE INTEGRATION</b>
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>What is a physics engine?</b>
+					</p>
+					<p style= "font-size:14px; color:#485252"> 
+						A physics engine is a computer software that provides an approximate simulation of certain physical systems. <br>
+It is used in the domains of computer graphics, video games and CGI film.<br>
+Phsics engine provides real-time simulations.<br>
+A physics engine is essentially a big calculator that does mathematics needed to simulate physics.<br>
+A physics engine is a software component that simulates the laws of physics in a virtual environment, such as a video game world. <br><br>
+<b>*</b> There are two general classes of physics engines:<br><br>
+<b>- Real-time:</b> These engines are typically used in games and other interactive applications and use simpler calculations with less accuracy to compute in time for the game to respond.<br><br>
+<b>- High-precision:</b> These engines require more processing power to calculate very precise physics for movies and scientific simulations.
+→ What does a physics engine do?<br><br>
+Physics engine performs calculations to simulate anything that happens in a game.<br>
+<b>Examples:</b> A character jumps, the ball hits the corner, the car moves faster...<br><br>
+<b>A physics engine is capable of:</b><br>
+<b>- Motion simulation:</b> Calculating the velocity, acceleration, force...<br>
+<b>- Collision detection:</b> Observing whether objects collide or not.<br>
+<b>- Collision response:</b> Determining the next step after a collusion.<br>
+<b>- Application of laws of physics:</b> Simpified versions of concepts such as gravity, friction...
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>How does a physics engine work?</b>
+					</p>
+					<p style= "font-size:14px; color:#485252"> 
+						Even though physics engine workflow may differ in different games, there is a common pattern that we can point out easily. <br><br>
+<b>1.</b> Apply forces <br>
+<b>2.</b> Integrate motion<br>
+<b>3.</b> Collision detection<br>
+<b>4.</b> Collision resolution<br>
+<b>5.</b> Update state<br>
+<b>6.</b> Repeat <br><br>
+First, gravity is applied with other physical effects. Then the velocity is updated along with the position. The objects are checked to see if they are touching each other. If there is a collision, the objects are adjusted so that they don't collide with each other. State is updated by sending the new positions to the engine. These steps are repeated, usually for a fixed timestep or every frame.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Why is integration needed?</b>
+					</p>
+					<p style= "font-size:14px; color:#485252"> 
+						The integration of a physics engine into a game engine is a complex process. It requires optimizing the engine's computational resources and ensuring that it can handle the various interactions and movements within the game world. <br>
+The physics engine works mutually with other components of the game engine to create a smooth and immersive gameplay experience.Together, these components create a cohesive world that responds to the player's actions and inputs. <br>
+Overall, the integration of a physics engine into a game engine is a crucial part of the game development process. It ensures that the game environment is interactive and realistic, contributing to the overall success of the game.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>How to integrate physics engine in games? </b>
+					</p>
+					<p style= "font-size:14px; color:#485252"> 
+						Integration is performed via an API (application programming interface). This API allows the game to communicate with the physics system by creating physics objects, running simulations, and retrieving results. <br>
+Through this API, the integration process generally involves several steps: <br><br>
+<b>1)</b> Creating a physics world: Basically, form an area which will contain physics objects of the game.<br><br>
+<b>2)</b> Mapping physics objects: Physics engine does not have all of the game's objects. With mapping, all the objects in the game get corresponding counterparts in the physics engine.<br><br>
+<b>3)</b> Simulation step: Apply the physics forces to each fixed timestep/frame with this step. Compute necessary calculations for the simulation.<br><br>
+<b>4)</b> Synchronizing results: Once the simulation is over, write the new positions. This step ensures the calculated physics makes a difference in the game. <br><br>
+<b>5)</b> Handling events and interactions: Deal with the events and interactions created by physics.<br><br>
+<b>Create physics world → Map objects → Run simulation → Sync results → Handle events </b><br><br>
+There are two commonly encountered situations about the integration of physics engine:<br><br>
+<b>*</b> Using an external physics engine and following the 5 steps mentioned above. This approach is rather considered low-level.<br>
+<b>*</b> Using high-level built-in physics systems, where the game engine has the physics engine already integrated in its structure. 
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Future trends in physics engine integration:</b>
+					</p>
+					<p style= "font-size:14px; color:#485252"> 
+						With advancing technology and the contributions of AI, physics engines create more realistic simulations. Furthermore, in today's modeled systems, physics calculations are performed on the GPU instead of the CPU, and the parallelism provided by the GPU allows the engine to run faster.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Conclusion:</b>
+					</p>
+					<p style= "font-size:14px; color:#485252"> 
+						Physics engine integration is a critical part of game engine architecture. It connects the physics simulation with the rest of the engine, enabling realistic movement and interaction. Proper integration ensures consistency, performance, and synchronization between different systems in the game.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>References:</b>
+					</p>
+					<p style= "font-size:12px; color:#485252"> 
+						https://winter.dev/articles/physics-engine/ <br>
+https://www.cs.cornell.edu/courses/cs3152/2022sp/labs/program4/ <br>
+https://www.reddit.com/r/gamedev/comments/4gu0ke/integrators_in_physics_engines_rk4_improved_euler/ <br>
+https://bluebirdinternational.com/physics-engine/
+					</p>
+				</div>
+			</div>
+			
+    </div>
+	<script src="script.js"></script>
+</body>
+
+</html>

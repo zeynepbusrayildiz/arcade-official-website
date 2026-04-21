@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Game Loop</title>
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+	<div class = "navbar"> 
+		<img src="img/img.gif" class="logo-gif right">
+
+  <div class="logo">
+    <h1>arcade</h1>
+  </div>
+
+  <img src="img/img.gif" class="logo-gif left">
+	</div>
+	<div class="container">
+			<div class="sol">
+			<a href="index.html">
+				<button class="menuBtn">Home</button>
+			</a>
+
+			<a href="about.html" target="_blank">
+				<button class="menuBtn">About Us</button>
+			</a>
+			</div>
+			
+			<div class="sag">
+				<div class="gltext">
+					<p style="font-size: 20px; color: #343F3F;">
+						<b>GAME LOOP</b>
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>What is a game loop?</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						The game loop is basically the beating heart of every interactive application. <br>
+						Fundamentally, a game loop is an infinite cycle that continuously updates the game state and renders the current frame.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Where is a game loop used?</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						Understanding the logic of game loop is crucial for any developer serious about creating smooth, responsive applications. <br>
+						The applications that use game loop are not just games, but it is quite rare for any other non-game application to use this architecture.<br>
+						<br>
+						<b>Applications which are not games but use game loop logic:</b><br>
+						-traffic simulations <br>
+						-physics simulations (e.g., vehicle collision tests) <br>
+						-weather/city simulation <br>
+						-robot control software <br>
+						-drone flight control <br>
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Structure of a game loop:</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						The simplest, traditional game loop follows a straightforward pattern: <br>
+						•processing input<br>
+						•updating game state<br>
+						•rendering graphics, and <br>
+						•repeating these steps<br>
+						However, over time, this kind of model wasn't sufficient, and much more complex steps were added to the modern game loops to accomplish features such as variable frame rates, multiple update frequencies, and complex system interactions.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Subjects related to game loops:</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						○ mechanics <br>
+						○ timestep types <br>
+						○ performance optimization
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>What does mechanics mean in a game?</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						It is easy to confuse gameloops and mechanics, but they have significant differences. <br>
+						Mechanics in a game refers to what players do, like: jump, shoot, level up. <br>
+						Game loop on the other hand, is how the game handles these mechanics. It is the endless cycle which runs the game. <br>
+						Briefly, mechanics define what the player can do, and game loop enables these actions to run continuously. <br>
+						Without mechanics, there would be no loop. An without loops, mechanics would not function at all.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>What are the timesteps in a game loop?</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						Timestep is a concept about the update stage of the game loop. There are two approaches for timestep: <br> <br>
+						<b>•Fixed timestep:</b> In this method, every update and draw happens regularly, with even spaces between updates or draws.<br>
+						Updates are held at consistent intervals, typically 60 or 120 updates per second. This method's deterministic behavior makes the method ideal for physics simulations, networked multiplayer games, and scenarios where reproducible results are essential.<br>
+						The main advantage of this approach is that it is predictable. Because, physics calculations remain stable, and game behavior stays consistent regardless of rendering frame rate.<br>
+						An important note about this approach is that it requires careful implementation to handle situations where the system cannot maintain the target update frequency.<br>
+						<br><b>•Variable timestep:</b> In this method, loops adapt to the actual elapsed time between frames, allowing smoother visual interpolation and better performance on varying hardware. This approach excels in single-player games where visual smoothness takes precedence over strict determinism. With this approach, the waiting stage is bypassed and the next loop starts immediately.<br>
+						<br><b>*</b> It is interesting to note that while a fixed time step is the default, a variable time step is preferred.<br>
+						<br><b>* Advanced:</b> Modern game engines often employ hybrid approaches that combine the benefits of both fixed and variable timestep methodologies.<br>
+						<br><b>• Semi-fixed timestep:</b> This approach is composed of different aspects of the main two methods. It has the characteristics of both deterministic behavior (fixed timestep) and adaptive performance (variable timestep). The aim with this method is to provide the stability of fixed timestep while maintaining visual fluidity. Implementation typically involves accumulating frame time and performing multiple fixed updates when necessary, followed by interpolation for smooth rendering.
+						</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Performance optimization in game loops:</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						Game loop performance directly impacts user experience, making optimization a critical concern. There are a few strategies that we will talk about for improving loop efficiency and maintain consistent frame rates. <br><br>
+						<b>•Frame rate targeting:</b> Implementing dynamic frame rate targets allows games to adapt to hardware capabilities automatically. Systems that examine performance metrics and adjust quality settings ensure optimal experience across different hardware configurations.<br><br>
+						<b>•Memory management:</b> Efficient memory usage within game loops prevents garbage collection spikes and allocation overhead. Object pooling, pre-allocation strategies, and careful management of dynamic allocations contribute to consistent frame times. Modern game engines often implement custom memory allocators optimized for specific allocation patterns.<br><br>
+						<b>•Profiling and measurement:</b> Comprehensive profiling tools provide insights into game loop performance bottlenecks. Measuring individual system update times, identifying frame rate drops, and analyzing memory usage patterns guide optimization efforts effectively.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>System integration patterns:</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						Game loops must coordinate diverse systems including rendering, physics, audio, input handling, and networking. Effective integration patterns ensure seamless interaction between systems while maintaining modularity and ease of maintenance. <br>
+						To support effective system integration, approaches like Event-Driven Architecture and Entity-Component-System (ECS) are commonly used.<br>
+						Event-driven architecture focuses on communication between systems via events, while ECS focuses on structuring data and logic efficiently.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Future of Game Loops:</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						Game loop architecture continues evolving with advancing hardware capabilities and changing development prototypes. Emerging trends include variable rate shading, AI-driven optimization, and cloud gaming considerations.<br>
+						Technologies such as ray tracing and machine learning introduce new challenges, as performance can alternate depending on scene complexity and system load. Respectively, modern game loops must be designed to handle dynamic performance changes, optimize resource usage, and adapt to different execution conditions.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>Conclusion:</b>
+					</p>
+					<p style="font-size: 14px; color: #485252">
+						Mastering game loop architecture requires understanding the careful balance between consistency, performance, and flexibility. The choices made in loop design reflect throughout the entire game development process, affecting everything from gameplay feel to technical implementation complexity. <br>
+						Successful game loop implementation demands careful consideration of target platforms, performance requirements, and system architecture. The game loop may seem like a basic concept, but its implementation represents one of the most essential aspects of game engine architecture. Taking the time to properly design the loop provides significant benefits during the entire development process and ultimately in the player experience.
+					</p>
+					<p style= "font-size:16px; color:#e0195b"> 
+						<b>References:</b>
+					</p>
+					<p style= "font-size:12px; color:#485252"> 
+						https://reqnode.com/post/gameloop-architecture <br>
+						https://tonogameconsultants.com/gameloop/#elementor-toc__heading-anchor-0 <br>
+						http://rbwhitaker.wikidot.com/time-steps
+					</p>
+				</div>
+			</div>
+			
+    </div>
+	<script src="script.js"></script>
+</body>
+
+</html>
